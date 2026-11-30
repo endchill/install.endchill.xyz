@@ -22,19 +22,21 @@ else
     RESET=""
     BOLD=""
     RED=""
-    GREEN=""
+    # GREEN=""
     YELLOW=""
     BLUE=""
-    # MAGENTA=""
+    MAGENTA=""
     CYAN=""
     # GRAY=""
 fi
 
 
+printf '%s\n' "${BOLD}Installer Description:${RESET} kanata setup and config script (systemd system-level)"
+printf '%s\n' "By ${YELLOW}ENDChill${RESET}; Under ${CYAN}MIT License${RESET}; Repository at ${BOLD}https://github.com/endchill/install.endchill.xyz${RESET}"
+printf '%s\n' "Installer needs ${RED}root permissions${RESET}, ${MAGENTA}always${RESET} read script code before running it"
+
+
 if [[ "$EUID" -ne 0 ]]; then
-    printf '%s\n' "${BOLD}Installer Description:${RESET} kanata setup and config script (systemd system-level)"
-    printf '%s\n' "By ${YELLOW}ENDChill${RESET}; Under ${CYAN}MIT License${RESET}; Repository at ${BOLD}https://github.com/endchill/install.endchill.xyz${RESET}"
-    printf '%s\n' "Installer needs ${RED}root permissions${RESET}, ${MAGENTA}always${RESET} read script code before running it"
     exec sudo bash -s -- "${CLICOLOR:-}" "${CLICOLOR_FORCE:-}" "$@"
 fi
 

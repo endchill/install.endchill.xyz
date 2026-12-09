@@ -1,0 +1,3 @@
+[submodule "submodules/chemability"]
+	path = submodules/chemability
+	url = https://github.com/endchill/chemability.git

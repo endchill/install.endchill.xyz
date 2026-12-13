@@ -24,7 +24,7 @@ _main() {
         printf '[%binfo%b] Running pw-loudcomp installer\n' "$BLUE" "$RESET"
         ./pw-loudcomp/installer.sh
 
-        wait
+        exit 0
     else
         printf '%b%s%b; unable to clone the repository, git not install; Command not found' "$BOLD" "$name" "$RESET" >&2
         return 1

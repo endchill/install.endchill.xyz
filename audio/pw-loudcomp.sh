@@ -19,10 +19,12 @@ _main() {
 
     printf '[%binfo%b] Cloning endchill/pw-loudcomp\n' "$BLUE" "$RESET"
 
-    if command -v git; then
-        git clone https://github.com/endchill/pw-loudcomp.git
+    if command -v git &>/dev/null; then
+        [[ ! -e "pw-loudcomp" ]] && git clone https://github.com/endchill/pw-loudcomp.git
         printf '[%binfo%b] Running pw-loudcomp installer\n' "$BLUE" "$RESET"
         ./pw-loudcomp/installer.sh
+
+        wait
     else
         printf '%b%s%b; unable to clone the repository, git not install; Command not found' "$BOLD" "$name" "$RESET" >&2
         return 1
